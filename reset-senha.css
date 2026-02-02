@@ -1,0 +1,97 @@
+/* ==========================
+  Redefinir Senha
+========================== */
+.reset-container {
+  max-width: 400px;
+  margin: 80px auto;
+  background-color: #FFFFFF;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.reset-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #0F2A44;
+}
+
+.reset-container p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  color: #6B8CAE;
+}
+
+.reset-container label {
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #0F2A44;
+}
+
+.reset-container input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #CED4DA;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.reset-container input:focus {
+  border-color: #6B8CAE;
+  outline: none;
+}
+
+.reset-container .btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0F2A44;
+  color: #FFFFFF;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-container .btn:hover {
+  background-color: #6B8CAE;
+}
+
+.back-to-login {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #6B8CAE;
+}
+
+.back-to-login a {
+  color: #0F2A44;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-to-login a:hover {
+  text-decoration: underline;
+}
+
+/* Responsivo */
+@media (max-width: 500px) {
+  .reset-container {
+    margin: 50px 20px;
+    padding: 30px 20px;
+  }
+
+  .reset-container h1 {
+    font-size: 2rem;
+  }
+}
+
+.feedback {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}

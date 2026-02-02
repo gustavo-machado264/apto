@@ -1,0 +1,173 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #EDF2F7; /* fundo suave */
+  color: #0F2A44; /* texto principal */
+  line-height: 1.6;
+}
+
+/* ==========================
+  Hero / Header
+========================== */
+.header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background-color: #EDF2F7;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #0F2A44;
+}
+
+.header p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  color: #6B8CAE;
+}
+
+.header .btn {
+  text-decoration: none;
+  background-color: #0F2A44;
+  color: #FFFFFF;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.header .btn:hover {
+  background-color: #6B8CAE;
+  color: #FFFFFF;
+}
+
+/* ==========================
+  Seção Como Funciona
+========================== */
+.features {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 50px;
+  color: #0F2A44;
+}
+
+.feature-list {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  background-color: #FFFFFF;
+  padding: 30px 20px;
+  border-radius: 12px;
+  width: 250px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.feature h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #0F2A44;
+}
+
+.feature p {
+  font-size: 1rem;
+  color: #6B8CAE;
+}
+
+/* ==========================
+  Call-to-Action
+========================== */
+.cta {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #0F2A44;
+  color: #FFFFFF;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.cta .btn {
+  background-color: #FFFFFF;
+  color: #0F2A44;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.cta .btn:hover {
+  background-color: #6B8CAE;
+  color: #FFFFFF;
+}
+
+/* ==========================
+  Footer
+========================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #EDF2F7;
+  color: #6B8CAE;
+  font-size: 0.9rem;
+}
+
+/* ==========================
+  Responsivo
+========================== */
+@media (max-width: 900px) {
+  .feature-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .feature {
+    width: 80%;
+  }
+}
+
+@media (max-width: 500px) {
+  .header h1 {
+    font-size: 2.2rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  .cta h2 {
+    font-size: 1.5rem;
+  }
+
+  .cta .btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+}

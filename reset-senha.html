@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apto — Redefinir Senha</title>
+  <link rel="stylesheet" href="reset-senha.css">
+</head>
+<body>
+
+  <div class="reset-container">
+    <h1>Apto</h1>
+    <p>Digite sua nova senha para redefinir o acesso à sua conta.</p>
+
+    <form id="resetForm">
+      <label for="password">Nova Senha</label>
+      <input type="password" id="password" name="password" placeholder="••••••" required>
+
+      <label for="confirmPassword">Confirmar Senha</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••" required>
+
+      <button type="submit" class="btn">Redefinir Senha</button>
+    </form>
+
+    <p class="back-to-login">
+      Lembrou sua senha? <a href="login.html">Entrar</a>
+    </p>
+  </div>
+
+  <script>
+window.onload = () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('token');
+  const email = urlParams.get('email');
+
+  const form = document.getElementById('resetForm');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if(password !== confirmPassword){
+      alert('Senhas não coincidem!');
+      return;
+    }
+
+    const res = await fetch('http://localhost:3000/reset-senha', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, token, password })
+    });
+
+    const text = await res.text();
+    alert(text);
+    if(res.ok) window.location.href = 'login.html';
+  }
+};
+</script>
+
+</body>
+</html>

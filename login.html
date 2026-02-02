@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apto — Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Apto</h1>
+    <p>Entre na sua conta para continuar estudando.</p>
+
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+
+      <label for="password">Senha</label>
+      <input type="password" id="password" name="password" placeholder="••••••" required>
+
+      <button type="submit" class="btn">Entrar</button>
+    </form>
+
+    <!-- Feedback -->
+    <p id="feedback" class="feedback"></p>
+
+    <!-- Link Esqueceu a senha -->
+    <p class="forgot-password">
+      <a href="recuperar-senha.html">Esqueceu a senha?</a>
+    </p>
+
+    <p class="register-link">
+      Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a>
+    </p>
+  </div>
+
+  <!-- ===== Script para login ===== -->
+  <script>
+  window.onload = () => {
+    const form = document.getElementById('loginForm');
+    const feedback = document.getElementById('feedback');
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('http://localhost:3000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const text = await res.text();
+
+        if(res.ok){
+          feedback.style.color = 'green';
+          feedback.textContent = text;
+          setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+        } else {
+          feedback.style.color = 'red';
+          feedback.textContent = text;
+        }
+
+      } catch(err){
+        feedback.style.color = 'red';
+        feedback.textContent = 'Erro ao conectar ao servidor.';
+      }
+    };
+  };
+  </script>
+
+</body>
+</html>

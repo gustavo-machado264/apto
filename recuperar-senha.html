@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apto — Recuperar Senha</title>
+  <link rel="stylesheet" href="recuperar-senha.css">
+</head>
+<body>
+
+  <div class="recover-container">
+    <h1>Apto</h1>
+    <p>Digite seu e-mail para receber instruções de redefinição de senha.</p>
+
+    <form id="recoverForm">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+
+      <button type="submit" class="btn">Enviar Instruções</button>
+    </form>
+
+    <!-- Mensagem de sucesso ou erro -->
+    <p id="feedback" class="feedback"></p>
+
+    <p class="back-to-login">
+      Lembrou sua senha? <a href="login.html">Entrar</a>
+    </p>
+  </div>
+
+  <!-- ===== Script para enviar e-mail e mostrar feedback ===== -->
+  <script>
+  window.onload = () => {
+    const form = document.getElementById('recoverForm');
+    const feedback = document.getElementById('feedback');
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+
+      try {
+        const res = await fetch('http://localhost:3000/recuperar-senha', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        const text = await res.text();
+
+        if(res.ok){
+          feedback.style.color = 'green';
+          feedback.textContent = text; // "Instruções enviadas para seu e-mail"
+        } else {
+          feedback.style.color = 'red';
+          feedback.textContent = text; // erro
+        }
+
+      } catch (err) {
+        feedback.style.color = 'red';
+        feedback.textContent = 'Erro ao enviar o e-mail. Tente novamente.';
+      }
+    };
+  };
+  </script>
+
+</body>
+</html>
